@@ -1,151 +1,245 @@
+
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas Countdown Card</title>
+<title>ChristmasWin.com | VYRO</title>
 <style>
-:root{--red:#a51d32;--green:#0d593e;--gold:#f6d889}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;background:radial-gradient(circle at top,#1b684c 0,#073b30 48%,#041f1b 100%);display:grid;place-items:center;padding:22px;overflow-x:hidden}
-.snow{position:fixed;inset:0;pointer-events:none;opacity:.72;background-image:radial-gradient(2px 2px at 20px 30px,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 90px 80px,#fff 99%,transparent),radial-gradient(2px 2px at 160px 140px,#fff 99%,transparent),radial-gradient(2.5px 2.5px at 190px 50px,#fff 99%,transparent);background-size:220px 180px,170px 210px,260px 230px,310px 190px;animation:snow 10s linear infinite}
-@keyframes snow{to{background-position:0 180px,0 210px,0 230px,0 190px}}
-.santa-flight{position:fixed;z-index:3;top:9%;left:-170px;font-size:clamp(30px,6vw,48px);white-space:nowrap;filter:drop-shadow(0 4px 6px #0008);animation:santaRide 17s linear infinite;pointer-events:none}
-@keyframes santaRide{0%{transform:translateX(0) translateY(0)}45%{transform:translateX(58vw) translateY(-14px)}100%{transform:translateX(calc(100vw + 360px)) translateY(8px)}}
-.tree{animation:glow 2.4s ease-in-out infinite alternate}
-@keyframes glow{from{filter:drop-shadow(0 3px 5px #0005)}to{filter:drop-shadow(0 0 16px #ffe39a)}}
-.wrap{width:min(100%,560px);position:relative}
-.card{position:relative;text-align:center;padding:34px 24px 28px;border:2px solid var(--gold);border-radius:28px;background:linear-gradient(145deg,rgba(165,29,50,.96),rgba(92,13,35,.97));box-shadow:0 22px 70px #0008,inset 0 0 0 7px #ffffff12;overflow:hidden;transition:background .25s,border-color .25s}
-.card.theme-2{background:linear-gradient(145deg,#064e3b,#022c22);border-color:#e7d59a}.card.theme-3{background:linear-gradient(145deg,#173b70,#091d43);border-color:#b9dcff}.card.theme-4{background:linear-gradient(145deg,#5b267d,#2c1047);border-color:#f1c8ff}.card.theme-5{background:linear-gradient(145deg,#b87925,#70400f);border-color:#ffe6a6}.card.theme-6{background:linear-gradient(145deg,#f6e7d2,#d7b9a1);border-color:#8c563e;color:#432a25}.card.theme-6 h1,.card.theme-6 .message,.card.theme-6 .sub,.card.theme-6 .top,.card.theme-6 .note{color:#432a25}.card.theme-6 .name{color:#9b253b}.card.theme-7{background:linear-gradient(145deg,#263238,#101820);border-color:#d5e4e8}.card.theme-8{background:linear-gradient(145deg,#9d174d,#500724);border-color:#ffd1e4}.card.theme-9{background:linear-gradient(145deg,#0e7490,#164e63);border-color:#b8f2ff}.card.theme-10{background:linear-gradient(145deg,#64748b,#334155);border-color:#f8fafc}.card.theme-11{background:linear-gradient(145deg,#7f1d1d,#450a0a);border-color:#fbbf24}.card.theme-12{background:linear-gradient(145deg,#14532d,#365314);border-color:#bef264}
-.controls select{width:100%;padding:13px 14px;border:0;border-radius:10px;font-size:16px;background:#fff;color:#183d32;margin-bottom:12px}
-.card:before,.card:after{content:"✦";position:absolute;color:var(--gold);font-size:34px;opacity:.8}.card:before{top:16px;left:20px}.card:after{bottom:16px;right:20px}
-.top{font-size:13px;letter-spacing:4px;color:var(--gold);font-weight:800}
-.tree{font-size:58px;line-height:1.2;margin:14px 0 4px;filter:drop-shadow(0 4px 8px #0005)}
-h1{font-family:Georgia,serif;font-size:clamp(34px,8vw,52px);line-height:1.05;margin:8px 0;color:#fff4d4}
-.sub{color:#ffe9c0;margin:10px 0 22px}
-.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:22px 0}
-.unit{background:#fff1d9;color:#6d1b2a;border-radius:13px;padding:13px 4px 10px;box-shadow:0 4px 0 #d8b878}
-.num{display:block;font-size:clamp(25px,7vw,36px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
-.label{font-size:11px;letter-spacing:1px;font-weight:800}
-.message{font-family:Georgia,serif;font-size:19px;color:#fff0d0;margin:18px 0 6px;min-height:28px}
-.name{color:#ffe19a;font-weight:800}
-.controls{margin-top:18px;padding:18px;border:1px solid #ffffff30;border-radius:18px;background:#062e2780}
-label{display:block;text-align:left;font-size:13px;color:#ffe9c0;margin-bottom:7px}
-input{width:100%;padding:13px 14px;border:0;border-radius:10px;font-size:16px;outline:2px solid transparent}
-input:focus{outline-color:var(--gold)}
-.buttons{display:flex;gap:9px;margin-top:11px;flex-wrap:wrap}
-button{flex:1;min-width:120px;border:0;border-radius:10px;padding:12px 14px;font-weight:800;font-size:14px;cursor:pointer}
-.primary{background:var(--gold);color:#54202a}.secondary{background:#fff;color:#174638}
-.note{font-size:11px;color:#d5e8dc;margin-top:14px}
-@media(max-width:380px){.card{padding:28px 15px 24px}.countdown{gap:5px}.unit{padding:11px 2px}.label{font-size:9px}}
+body{
+ margin:0;background:#071b14;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{
+ background:#103b2a;padding:18px;
+ border-bottom:2px solid #e5bd5b;
+}
+.logo{font-size:30px;color:#ffda78;font-weight:bold;letter-spacing:5px}
+header p{margin:5px;color:white}
+.hero{
+ padding:45px 15px;
+ background:linear-gradient(145deg,#155438,#071b14);
+}
+.santa{font-size:65px}
+h1{font-size:39px;color:#ffda78;margin:15px 0}
+h2{color:#ffda78}
+.subtitle{font-size:18px}
+.countdown{
+ display:flex;justify-content:center;gap:9px;
+ flex-wrap:wrap;margin:25px 0;
+}
+.time{
+ background:#0d3828;border:1px solid #cba84f;
+ border-radius:12px;padding:13px;min-width:70px;
+}
+.time b{display:block;font-size:27px;color:#ffda78}
+.time small{font-size:11px}
+button{
+ border:0;border-radius:25px;padding:14px 22px;
+ background:#e9bd54;color:#15251b;
+ font-size:15px;font-weight:bold;cursor:pointer;
+ margin:6px;
+}
+section{padding:30px 15px}
+.prizes{
+ max-width:650px;margin:auto;
+ display:grid;grid-template-columns:repeat(2,1fr);gap:13px;
+}
+.card{
+ background:#123e2c;border:1px solid #c8a34c;
+ border-radius:14px;padding:20px 8px;font-size:17px;
+}
+.card span{display:block;font-size:43px;margin-bottom:9px}
+form{
+ max-width:420px;margin:auto;padding:22px;
+ background:#123e2c;border-radius:15px;
+}
+input:not([type=checkbox]){
+ width:100%;padding:14px;margin:8px 0;
+ border:0;border-radius:8px;font-size:15px;
+}
+.terms{font-size:12px;color:#ddd;line-height:1.5}
+.note{font-size:12px;color:#c9d8cf;line-height:1.6}
+#message{color:#ffda78;margin-top:15px}
+footer{background:#103b2a;padding:25px}
+.snow{
+ position:fixed;top:-15px;color:white;
+ pointer-events:none;z-index:5;
+ animation:fall linear forwards;
+}
+@keyframes fall{to{transform:translateY(105vh)}}
 </style>
 </head>
 <body>
-<div class="snow"></div>
-<div class="santa-flight" aria-hidden="true">🛷 🎅🏻 ✨</div>
-<main class="wrap">
-<section class="card" id="card">
-  <div class="top">✧ SEASON OF JOY ✧</div>
-  <div class="tree">🎄</div>
-  <h1>Merry Christmas!</h1>
-  <p class="sub">Christmas आने में बाकी है…</p>
-  <div class="countdown" aria-live="polite">
-    <div class="unit"><span class="num" id="days">00</span><span class="label">DAYS</span></div>
-    <div class="unit"><span class="num" id="hours">00</span><span class="label">HOURS</span></div>
-    <div class="unit"><span class="num" id="minutes">00</span><span class="label">MINUTES</span></div>
-    <div class="unit"><span class="num" id="seconds">00</span><span class="label">SECONDS</span></div>
-  </div>
-  <div class="message">Wishing you joy, love &amp; magic, <span class="name" id="cardName">Friend</span>! ❤️</div>
-  <div class="note">May your Christmas sparkle with happiness ✨</div>
-</section>
-<section class="controls">
-  <label for="themeSelect">Apna Christmas card design chuno (12 designs)</label>
-  <select id="themeSelect">
-    <option value="1">01 · Classic Red & Gold</option><option value="2">02 · Evergreen Christmas</option><option value="3">03 · Midnight Blue</option><option value="4">04 · Purple Magic</option><option value="5">05 · Golden Celebration</option><option value="6">06 · Winter Cream</option><option value="7">07 · Silver Night</option><option value="8">08 · Pink Holiday</option><option value="9">09 · Ice Blue</option><option value="10">10 · Frosted Silver</option><option value="11">11 · Santa Red</option><option value="12">12 · Holly Green</option>
-  </select>
-  <label for="nameInput">Apna naam ya kisi ka naam likho</label>
-  <input id="nameInput" maxlength="32" placeholder="Naam yahan likhein…" autocomplete="off">
-  <div class="buttons">
-    <button class="primary" id="updateBtn">Update Card ✨</button>
-    <button class="secondary" id="shareBtn">Share Card ↗</button>
-    <button class="secondary" id="musicBtn" aria-pressed="false">♫ Play Christmas Music</button>
-  </div>
-  <div class="note">Naam badlo aur apna Christmas greeting card share karo.</div>
-</section>
-</main>
-<script>
-const $ = id => document.getElementById(id);
-const params = new URLSearchParams(location.search);
-const initialName = params.get('name') || '';
-const initialTheme = Math.min(12, Math.max(1, Number(params.get('design') || 1)));
-$('nameInput').value = initialName;
-$('themeSelect').value = String(initialTheme);
-function setTheme(){
-  const theme = Number($('themeSelect').value);
-  $('card').className = 'card' + (theme === 1 ? '' : ' theme-' + theme);
-  const url = new URL(location.href);
-  if(theme === 1) url.searchParams.delete('design'); else url.searchParams.set('design', String(theme));
-  history.replaceState({}, '', url);
-}
-$('themeSelect').addEventListener('change', setTheme);
-setTheme();
-function setName(){
-  const name = $('nameInput').value.trim() || 'Friend';
-  $('cardName').textContent = name;
-  const url = new URL(location.href);
-  if(name === 'Friend') url.searchParams.delete('name'); else url.searchParams.set('name', name);
-  history.replaceState({}, '', url);
-}
-$('updateBtn').addEventListener('click', setName);
-$('nameInput').addEventListener('input', setName);
-setName();
 
-function tick(){
-  const now = new Date();
-  // Christmas begins at midnight on 25 December in the visitor's local time.
-  let target = new Date(now.getFullYear(), 11, 25, 0, 0, 0);
-  if(now >= target) target = new Date(now.getFullYear()+1, 11, 25, 0, 0, 0);
-  let diff = Math.max(0, target-now);
-  const d = Math.floor(diff/86400000); diff %= 86400000;
-  const h = Math.floor(diff/3600000); diff %= 3600000;
-  const m = Math.floor(diff/60000); const s = Math.floor((diff%60000)/1000);
-  $('days').textContent=String(d).padStart(2,'0');
-  $('hours').textContent=String(h).padStart(2,'0');
-  $('minutes').textContent=String(m).padStart(2,'0');
-  $('seconds').textContent=String(s).padStart(2,'0');
-  document.querySelector('.sub').textContent = d===0&&h===0&&m===0&&s===0 ? 'Merry Christmas! 🎅' : 'Christmas आने में बाकी है…';
+<header>
+ <div class="logo">VYRO</div>
+ <p>PRESENTS</p>
+</header>
+
+<div class="hero">
+ <div class="santa">🎅 🎄 🎁</div>
+ <h1>CHRISTMASWIN.COM</h1>
+ <div class="subtitle">MEGA GIVEAWAY 2026</div>
+ <p>Dream Big • Win Big • Celebrate Christmas</p>
+
+ <h2>🎄 CHRISTMAS COUNTDOWN 🎄</h2>
+ <div class="countdown">
+  <div class="time"><b id="days">00</b><small>DAYS</small></div>
+  <div class="time"><b id="hours">00</b><small>HOURS</small></div>
+  <div class="time"><b id="minutes">00</b><small>MINUTES</small></div>
+  <div class="time"><b id="seconds">00</b><small>SECONDS</small></div>
+ </div>
+
+ <button onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})">
+ 🎁 PARTICIPATE NOW
+ </button>
+ <br>
+ <button onclick="playMusic()" id="musicButton">🎵 PLAY CHRISTMAS MUSIC</button>
+ <audio id="music" loop>
+  <source src="christmas.mp3" type="audio/mpeg">
+ </audio>
+ <p class="note">Upload your licensed Christmas music as christmas.mp3</p>
+</div>
+
+<section>
+ <h2>🎁 MEGA WINNING PRIZES 🎁</h2>
+ <div class="prizes">
+  <div class="card"><span>🚗</span>Luxury Car</div>
+  <div class="card"><span>📱</span>Smartphone</div>
+  <div class="card"><span>💻</span>Laptop</div>
+  <div class="card"><span>🏏</span>Cricket Bat</div>
+  <div class="card"><span>🎧</span>Earbuds</div>
+  <div class="card"><span>⌚</span>Smart Watch</div>
+ </div>
+ <p class="note">Prize illustrations. See official rules for confirmed prizes and availability.</p>
+</section>
+
+<section id="register">
+ <h2>🎄 FREE REGISTRATION 🎄</h2>
+ <p>Join the Christmas Celebration!</p>
+
+ <form id="entryForm">
+  <input id="name" placeholder="Your Full Name" required maxlength="80">
+  <input id="phone" type="tel" placeholder="10 Digit Mobile Number"
+   pattern="[0-9]{10}" required>
+  <input id="email" type="email" placeholder="Email Address" required>
+
+  <label class="terms">
+   <input type="checkbox" required>
+   I agree to the official giveaway rules and privacy policy.
+  </label>
+  <br><br>
+  <button type="submit">SUBMIT ENTRY 🎁</button>
+  <div id="message"></div>
+ </form>
+
+ <p class="note">
+ Demo form only. This version does not transmit or securely save entries.
+ Actual participation requires a connected registration backend.
+ </p>
+</section>
+
+<section>
+ <h2>🏆 WINNER ANNOUNCEMENT</h2>
+ <p>Official verified winner details will appear here.</p>
+ <h3>📅 25 DECEMBER 2026</h3>
+</section>
+
+<section>
+ <h2>📲 SHARE WITH FRIENDS</h2>
+ <button onclick="shareWebsite()">SHARE WEBSITE</button>
+</section>
+
+<footer>
+ <div class="logo">VYRO</div>
+ <h3>CHRISTMASWIN.COM</h3>
+ <p>Dream Big • Win Big!</p>
+ <p class="note">© 2026 VYRO. All Rights Reserved.</p>
+</footer>
+
+<script>
+// Christmas Countdown
+const target = new Date("2026-12-25T23:59:59+05:30").getTime();
+
+function updateTimer(){
+ const diff = target-Date.now();
+
+ if(diff<=0){
+  document.getElementById("days").textContent="00";
+  document.getElementById("hours").textContent="00";
+  document.getElementById("minutes").textContent="00";
+  document.getElementById("seconds").textContent="00";
+  return;
+ }
+
+ document.getElementById("days").textContent=Math.floor(diff/86400000);
+ document.getElementById("hours").textContent=Math.floor(diff%86400000/3600000);
+ document.getElementById("minutes").textContent=Math.floor(diff%3600000/60000);
+ document.getElementById("seconds").textContent=Math.floor(diff%60000/1000);
 }
-tick(); setInterval(tick,1000);
-// Original bell-like Christmas tune made with Web Audio; starts only after a tap.
-let audioContext = null, musicTimer = null, noteIndex = 0;
-const melody = [659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99, 523.25, 587.33, 659.25, 698.46, 698.46, 698.46, 698.46, 698.46, 659.25, 659.25, 659.25, 659.25, 587.33, 587.33, 659.25, 587.33, 783.99];
-function playBell(freq){
-  if(!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
-  if(audioContext.state === 'suspended') audioContext.resume();
-  const osc = audioContext.createOscillator(), gain = audioContext.createGain();
-  osc.type = 'sine'; osc.frequency.value = freq;
-  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.075, audioContext.currentTime + 0.025);
-  gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.48);
-  osc.connect(gain); gain.connect(audioContext.destination);
-  osc.start(); osc.stop(audioContext.currentTime + 0.5);
+updateTimer();
+setInterval(updateTimer,1000);
+
+// Music
+function playMusic(){
+ const audio=document.getElementById("music");
+ const btn=document.getElementById("musicButton");
+
+ if(audio.paused){
+  audio.play().then(()=>{
+   btn.textContent="⏸ PAUSE MUSIC";
+  }).catch(()=>{
+   alert("Please upload christmas.mp3 in your website folder.");
+  });
+ }else{
+  audio.pause();
+  btn.textContent="🎵 PLAY CHRISTMAS MUSIC";
+ }
 }
-function stopMusic(){ if(musicTimer){clearInterval(musicTimer);musicTimer=null;} $('musicBtn').textContent='♫ Play Christmas Music'; $('musicBtn').setAttribute('aria-pressed','false'); }
-$('musicBtn').addEventListener('click', ()=>{
-  if(musicTimer){stopMusic();return;}
-  playBell(melody[noteIndex++ % melody.length]);
-  musicTimer=setInterval(()=>playBell(melody[noteIndex++ % melody.length]),520);
-  $('musicBtn').textContent='♫ Stop Music'; $('musicBtn').setAttribute('aria-pressed','true');
+
+// Demo registration
+document.getElementById("entryForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const entry="VYRO-"+Math.random().toString(36).substring(2,9).toUpperCase();
+
+ document.getElementById("message").innerHTML=
+ "🎉 Demo Entry ID: "+entry+
+ "<br>This is a demo only. Your entry has not been submitted.";
+
+ this.reset();
 });
-$('shareBtn').addEventListener('click', async ()=>{
-  setName();
-  const data={title:'My Christmas Card',text:'Merry Christmas! 🎄',url:location.href};
-  try{
-    if(navigator.share) await navigator.share(data);
-    else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);$('shareBtn').textContent='Link Copied ✓';}
-    else {prompt('Copy your card link:',location.href);}
-  }catch(e){}
-});
+
+// WhatsApp / Share
+function shareWebsite(){
+ const data={
+  title:"ChristmasWin.com",
+  text:"🎄 Join VYRO Christmas Mega Giveaway 2026!",
+  url:window.location.href
+ };
+
+ if(navigator.share){
+  navigator.share(data).catch(()=>{});
+ }else{
+  window.open("https://wa.me/?text="+
+   encodeURIComponent(data.text+" "+data.url),"_blank");
+ }
+}
+
+// Snowfall
+function snow(){
+ const s=document.createElement("div");
+ s.className="snow";
+ s.textContent="❄";
+ s.style.left=Math.random()*100+"vw";
+ s.style.fontSize=(10+Math.random()*15)+"px";
+ s.style.animationDuration=(4+Math.random()*5)+"s";
+ document.body.appendChild(s);
+ setTimeout(()=>s.remove(),9000);
+}
+setInterval(snow,250);
 </script>
 <script data-cfasync="false" src="https://bicea.org/14/513e17a309dc161e38d9f4053338cada"></script>
 </body>
