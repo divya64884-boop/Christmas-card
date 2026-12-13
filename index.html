@@ -15,7 +15,7 @@ body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans
 .tree{animation:glow 2.4s ease-in-out infinite alternate}
 @keyframes glow{from{filter:drop-shadow(0 3px 5px #0005)}to{filter:drop-shadow(0 0 16px #ffe39a)}}
 .wrap{width:min(100%,560px);position:relative}
-.card{position:relative;text-align:center;padding:34px 24px 28px;border:2px solid var(--gold);border-radius:28px;background:linear-gradient(145deg,rgba(165,29,50,.96),rgba(92,13,35,.97));box-shadow:0 22px 70px #0008,inset 0 0 0 7px #ffffff12;overflow:hidden}
+.card{position:relative;text-align:center;padding:34px 24px 28px;border:2px solid var(--gold);border-radius:28px;background:linear-gradient(145deg,rgba(165,29,50,.96),rgba(92,13,35,.97));box-shadow:0 22px 70px #0008,inset 0 0 0 7px #ffffff12;overflow:hidden;transition:background .25s,border-color .25s}\n.card.theme-2{background:linear-gradient(145deg,#064e3b,#022c22);border-color:#e7d59a}.card.theme-3{background:linear-gradient(145deg,#173b70,#091d43);border-color:#b9dcff}.card.theme-4{background:linear-gradient(145deg,#5b267d,#2c1047);border-color:#f1c8ff}.card.theme-5{background:linear-gradient(145deg,#b87925,#70400f);border-color:#ffe6a6}.card.theme-6{background:linear-gradient(145deg,#f6e7d2,#d7b9a1);border-color:#8c563e;color:#432a25}.card.theme-6 h1,.card.theme-6 .message,.card.theme-6 .sub,.card.theme-6 .top,.card.theme-6 .note{color:#432a25}.card.theme-6 .name{color:#9b253b}.card.theme-7{background:linear-gradient(145deg,#263238,#101820);border-color:#d5e4e8}.card.theme-8{background:linear-gradient(145deg,#9d174d,#500724);border-color:#ffd1e4}.card.theme-9{background:linear-gradient(145deg,#0e7490,#164e63);border-color:#b8f2ff}.card.theme-10{background:linear-gradient(145deg,#64748b,#334155);border-color:#f8fafc}.card.theme-11{background:linear-gradient(145deg,#7f1d1d,#450a0a);border-color:#fbbf24}.card.theme-12{background:linear-gradient(145deg,#14532d,#365314);border-color:#bef264}\n.controls select{width:100%;padding:13px 14px;border:0;border-radius:10px;font-size:16px;background:#fff;color:#183d32;margin-bottom:12px}
 .card:before,.card:after{content:"✦";position:absolute;color:var(--gold);font-size:34px;opacity:.8}.card:before{top:16px;left:20px}.card:after{bottom:16px;right:20px}
 .top{font-size:13px;letter-spacing:4px;color:var(--gold);font-weight:800}
 .tree{font-size:58px;line-height:1.2;margin:14px 0 4px;filter:drop-shadow(0 4px 8px #0005)}
@@ -42,7 +42,7 @@ button{flex:1;min-width:120px;border:0;border-radius:10px;padding:12px 14px;font
 <div class="snow"></div>
 <div class="santa-flight" aria-hidden="true">🛷 🎅🏻 ✨</div>
 <main class="wrap">
-<section class="card">
+<section class="card" id="card">
   <div class="top">✧ SEASON OF JOY ✧</div>
   <div class="tree">🎄</div>
   <h1>Merry Christmas!</h1>
@@ -57,7 +57,7 @@ button{flex:1;min-width:120px;border:0;border-radius:10px;padding:12px 14px;font
   <div class="note">May your Christmas sparkle with happiness ✨</div>
 </section>
 <section class="controls">
-  <label for="nameInput">Apna naam ya kisi ka naam likho</label>
+  <label for="themeSelect">Apna Christmas card design chuno (12 designs)</label>\n  <select id="themeSelect">\n    <option value="1">01 · Classic Red & Gold</option><option value="2">02 · Evergreen Christmas</option><option value="3">03 · Midnight Blue</option><option value="4">04 · Purple Magic</option><option value="5">05 · Golden Celebration</option><option value="6">06 · Winter Cream</option><option value="7">07 · Silver Night</option><option value="8">08 · Pink Holiday</option><option value="9">09 · Ice Blue</option><option value="10">10 · Frosted Silver</option><option value="11">11 · Santa Red</option><option value="12">12 · Holly Green</option>\n  </select>\n  <label for="nameInput">Apna naam ya kisi ka naam likho</label>
   <input id="nameInput" maxlength="32" placeholder="Naam yahan likhein…" autocomplete="off">
   <div class="buttons">
     <button class="primary" id="updateBtn">Update Card ✨</button>
@@ -70,8 +70,8 @@ button{flex:1;min-width:120px;border:0;border-radius:10px;padding:12px 14px;font
 <script>
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-const initialName = params.get('name') || '';
-$('nameInput').value = initialName;
+const initialName = params.get('name') || '';\nconst initialTheme = Math.min(12, Math.max(1, Number(params.get('design') || 1)));
+$('nameInput').value = initialName;\n$('themeSelect').value = String(initialTheme);\nfunction setTheme(){\n  const theme = Number($('themeSelect').value);\n  $('card').className = 'card' + (theme === 1 ? '' : ' theme-' + theme);\n  const url = new URL(location.href);\n  if(theme === 1) url.searchParams.delete('design'); else url.searchParams.set('design', String(theme));\n  history.replaceState({}, '', url);\n}\n$('themeSelect').addEventListener('change', setTheme);\nsetTheme();
 function setName(){
   const name = $('nameInput').value.trim() || 'Friend';
   $('cardName').textContent = name;
@@ -131,4 +131,4 @@ $('shareBtn').addEventListener('click', async ()=>{
 });
 </script>
 </body>
-</html>
+  </html>
